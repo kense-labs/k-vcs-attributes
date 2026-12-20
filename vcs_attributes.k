@@ -1,7 +1,7 @@
 namespace vcs_attributes;
 
 import std;
-import .internal.core;
+import .internal.vcs_attributes_core;
 
 struct AttrRules {
     count:     i64         = 0,
@@ -39,7 +39,7 @@ fn resolve_attrs(rules: AttrRules&, path: const u8[:]) -> AttrOut {
     var matched = false;
     var hits: i64 = 0;
     for i in 0..rules.count {
-        if core::match_ext(path, rules.exts[i][..]) {
+        if vcs_attributes_core::match_ext(path, rules.exts[i][..]) {
             bin = rules.is_binary[i];
             matched = true;
             hits += 1;
