@@ -1,0 +1,8 @@
+{
+  "scope": ".gitattributes 路径属性匹配器，按后缀通配规则执行后匹配覆盖（last-match-wins），区分文本/二进制属性并校验路径非空。",
+  "domain": "规则表 × 文件路径后缀（.png/.k/.txt/空）共 24 组属性解析。",
+  "mutant": [
+    "        if core::match_ext(path, rules.exts[i][..]) {",
+    "        if core::match_ext(path, rules.exts[i][..]) && !matched {"
+  ]
+}
