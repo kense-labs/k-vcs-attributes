@@ -14,5 +14,6 @@ fn main() {
     let e = vcs_attributes::resolve_attrs(rs, "");
     assert(!e.ok && e.rc == 1);
     assert(vcs_attributes::attributes_diagnostic(e.rc) == "empty_target_path");
+    assert(vcs_attributes::attributes_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
