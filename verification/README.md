@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `edab7c4d69824deefe04b4e3d83ac2dc7c64c219`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `8f711f75517b32791629afb299057af59eabbd79`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为.gitattributes 路径属性匹配器，按后缀通配规则执行后匹配覆盖（last-match-wins），区分文本/二进制属性并校验路径非空。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 10 个，为假的有 6 个。
 - 输入边界为规则表 × 文件路径后缀（.png/.k/.txt/空）共 24 组属性解析。
-- 契约文件 SHA-256 为 `ad0941d5eabbd1896c91b697a41f149220f9f09636fc570e895de043a2fd3c5c`。
+- 契约文件 SHA-256 为 `f721cd9cd0053c1f5d0d75671c370172baec0d0192dfc5d59d6ae60a72af8dc8`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if core::match_ext(path, rules.exts[i][..]) {` 改为 `        if core::match_ext(path, rules.exts[i][..]) && !matched {` 后，第 1 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `        if vcs_attributes_core::match_ext(path, rules.exts[i][..]) {` 改为 `        if vcs_attributes_core::match_ext(path, rules.exts[i][..]) && !matched {` 后，第 1 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
