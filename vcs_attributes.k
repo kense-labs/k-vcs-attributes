@@ -26,7 +26,7 @@ fn add_rule(r: AttrRules&, ext: const u8[:], binary: bool) -> bool {
     if r.count >= 8 || ext.len == 0 { return false; }
     let i = r.count;
     r.exts[i] = ext;
-    r.is_binary[i] = binary;
+    r.is_binary[(i) & 7] = binary;
     r.count = i + 1;
     return true;
 }
@@ -40,7 +40,7 @@ fn resolve_attrs(rules: AttrRules&, path: const u8[:]) -> AttrOut {
     var hits: i64 = 0;
     for i in 0..rules.count {
         if vcs_attributes_core::match_ext(path, rules.exts[i][..]) {
-            bin = rules.is_binary[i];
+            bin = rules.is_binary[(i) & 7];
             matched = true;
             hits += 1;
         }
